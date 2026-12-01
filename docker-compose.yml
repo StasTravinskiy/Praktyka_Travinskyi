@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dormitory_postgres
+    environment:
+      POSTGRES_DB: dormitory_db
+      POSTGRES_USER: dorm_admin
+      POSTGRES_PASSWORD: dorm_secret_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seed_data.sql:/docker-entrypoint-initdb.d/02-seed_data.sql
+
+volumes:
+  postgres_data:

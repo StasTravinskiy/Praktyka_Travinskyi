@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Dormitory Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@dorm.edu.ua\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Rooms - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/rooms"
+      }
+    },
+    {
+      "name": "Rooms - Create Room",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/rooms",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomNumber\": \"308\",\n  \"floor\": 3,\n  \"capacity\": 2,\n  \"status\": \"AVAILABLE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Residents - Check-In Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/residents/check-in",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 4,\n  \"roomId\": 3\n}"
+        }
+      }
+    },
+    {
+      "name": "Tickets - Update Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/tickets/1/status?status=COMPLETED"
+      }
+    }
+  ]
+}
